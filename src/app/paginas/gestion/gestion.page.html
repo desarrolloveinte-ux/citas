@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Gestión de Citas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/configuracion" fill="solid">
+        <ion-icon name="settings-outline" style="color: white; font-size: 24px;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  
+  <div class="ion-margin-bottom">
+    <h3>Crea una nueva cita</h3>
+    
+    <ion-item>
+      <ion-label position="floating">Frase</ion-label>
+      <ion-input [(ngModel)]="nuevaCita.frase" placeholder="Mínimo 5 caracteres"></ion-input>
+    </ion-item>
+    
+    <ion-item>
+      <ion-label position="floating">Autor</ion-label>
+      <ion-input [(ngModel)]="nuevaCita.autor" placeholder="Mínimo 2 caracteres"></ion-input>
+    </ion-item>
+
+    <ion-button expand="block" (click)="agregarCita()" class="ion-margin-top">
+      Agregar Cita
+    </ion-button>
+  </div>
+
+  <hr>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Tus Citas Guardadas</ion-label>
+    </ion-list-header>
+
+    <app-cita-item 
+      *ngFor="let c of citas" 
+      [cita]="c" 
+      (eliminar)="eliminarCita($event)">
+    </app-cita-item>
+  </ion-list>
+
+</ion-content>

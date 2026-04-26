@@ -1,0 +1,25 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>App de Citas</ion-title>
+    <ion-buttons slot="end">
+      <ion-button routerLink="/configuracion" fill="solid">
+        <ion-icon name="settings-outline" style="color: white; font-size: 24px;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-card *ngIf="citaAleatoria">
+    <ion-card-content>
+      <div class="ion-text-center">
+        <h2>"{{ citaAleatoria.frase }}"</h2>
+        <p><b>- {{ citaAleatoria.autor }}</b></p>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-button routerLink="/gestion" routerDirection="forward" expand="block" class="ion-margin-top">
+    Gestionar Citas
+  </ion-button>
+</ion-content>
